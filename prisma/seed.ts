@@ -1,7 +1,7 @@
 
 import "dotenv/config";
 import crypto from "crypto";
-import { PropertyType, PropertyStatus, Role } from "@prisma/client";
+import { PropertyType, PropertyStatus, Role } from "@/generated/prisma";
 import { prisma } from "../src/lib/prisma";
 
 function createPasswordHash(password: string): string {

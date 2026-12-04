@@ -1,6 +1,6 @@
 "use server";
 
-import { Prisma, PropertyStatus, PropertyType, ReservationStatus } from "@prisma/client";
+import { Prisma, PropertyStatus, PropertyType, ReservationStatus } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 
 export interface PropertyFilterInput {

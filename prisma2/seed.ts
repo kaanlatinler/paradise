@@ -1,4 +1,4 @@
-import { PrismaClient, PropertyType, PropertyStatus, Role } from "@prisma/client";
+import { PrismaClient, PropertyType, PropertyStatus, Role } from "@/generated/prisma";
 
 const prisma = new PrismaClient();
 

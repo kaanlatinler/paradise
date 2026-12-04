@@ -1,6 +1,6 @@
 "use server";
 
-import { PropertyStatus, ReservationStatus } from "@prisma/client";
+import { PropertyStatus, ReservationStatus } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 import { requireAdminSession } from "@/lib/auth";
 

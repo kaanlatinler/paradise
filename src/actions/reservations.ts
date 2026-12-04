@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { PropertyStatus, ReservationStatus } from "@prisma/client";
+import { PropertyStatus, ReservationStatus } from "@/generated/prisma";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 

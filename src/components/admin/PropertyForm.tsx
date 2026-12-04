@@ -2,7 +2,8 @@
 
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { PropertyStatus, PropertyType } from "@prisma/client";
+import { PropertyStatus, PropertyType } from "@/generated/prisma";
+// Eğer /browser yoksa: import { PropertyStatus, PropertyType } from "@/generated/prisma";
 import {
   upsertPropertyAction,
   UpsertPropertyInput,
@@ -239,12 +240,18 @@ export function PropertyForm({ amenities, initialData }: PropertyFormProps) {
       className="space-y-6 rounded-2xl border border-sand-dark/70 bg-white p-5 shadow-card sm:p-7"
     >
       {errorMsg && (
-        <div role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+        <div
+          role="alert"
+          className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+        >
           {errorMsg}
         </div>
       )}
       {successMsg && (
-        <div role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+        <div
+          role="status"
+          className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700"
+        >
           {successMsg}
         </div>
       )}
@@ -275,7 +282,9 @@ export function PropertyForm({ amenities, initialData }: PropertyFormProps) {
             placeholder="turunc-bahceli-havuzlu-villa"
             className="field"
           />
-          <p className="mt-1 truncate text-xs text-ink-soft">Adres: /properties/{slug || "…"}</p>
+          <p className="mt-1 truncate text-xs text-ink-soft">
+            Adres: /properties/{slug || "…"}
+          </p>
         </div>
 
         <div>
@@ -328,9 +337,7 @@ export function PropertyForm({ amenities, initialData }: PropertyFormProps) {
         </div>
 
         <div>
-          <label className="field-label">
-            Gecelik Fiyat (₺)
-          </label>
+          <label className="field-label">Gecelik Fiyat (₺)</label>
           <input
             type="number"
             step="0.01"
@@ -380,9 +387,7 @@ export function PropertyForm({ amenities, initialData }: PropertyFormProps) {
       </div>
 
       <div>
-        <label className="field-label">
-          Açık Adres / Mevki
-        </label>
+        <label className="field-label">Açık Adres / Mevki</label>
         <input
           type="text"
           value={address}
@@ -392,9 +397,7 @@ export function PropertyForm({ amenities, initialData }: PropertyFormProps) {
       </div>
 
       <div>
-        <label className="field-label">
-          İlan Açıklaması
-        </label>
+        <label className="field-label">İlan Açıklaması</label>
         <textarea
           rows={4}
           required
@@ -463,13 +466,17 @@ export function PropertyForm({ amenities, initialData }: PropertyFormProps) {
         </div>
 
         <p className="text-xs text-ink-soft">
-          JPEG, PNG, WebP veya AVIF · dosya başına en fazla 8 MB. İlk görsel kapak olur; sıralamayı oklarla değiştirebilirsiniz.
+          JPEG, PNG, WebP veya AVIF · dosya başına en fazla 8 MB. İlk görsel
+          kapak olur; sıralamayı oklarla değiştirebilirsiniz.
         </p>
 
         {images.length > 0 && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((img, idx) => (
-              <div key={`${img.url}-${idx}`} className="rounded-xl border border-sand-dark/70 p-2">
+              <div
+                key={`${img.url}-${idx}`}
+                className="rounded-xl border border-sand-dark/70 p-2"
+              >
                 <img
                   src={img.url}
                   alt={img.altText || title}
