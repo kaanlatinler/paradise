@@ -1,4 +1,10 @@
-@import "tailwindcss";
+/*
+ * [Build düzeltmesi] Tailwind sınıf taramasını bu dosyaya göre src/ klasörüne sabitler.
+ * Aksi halde tarama, build sırasında çalışan sürecin klasörüne (process.cwd) bağlı kalır;
+ * build ortamında bu klasör farklı olunca hiçbir yardımcı sınıf üretilmez ve site stilsiz görünür.
+ * Ayrıca .agents/.claude/prisma2 gibi kod dışı klasörlerin taranmasını da engeller.
+ */
+@import "tailwindcss" source("..");
 
 /*
  * Paradise Emlak — Tema Değişkenleri (Tailwind v4, CSS-first)
